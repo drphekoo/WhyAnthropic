@@ -1,0 +1,149 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .wrap { padding: 2rem; max-width: 680px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 0.5rem; }
+  .headline { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.4rem; line-height: 1.3; }
+  .subhead { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .progress-bar { display: flex; gap: 6px; margin-bottom: 2rem; }
+  .prog-seg { height: 3px; flex: 1; border-radius: 2px; background: var(--color-border-tertiary); cursor: pointer; transition: background 0.2s; }
+  .prog-seg.done { background: var(--color-text-primary); }
+  .prog-seg.active { background: var(--color-text-secondary); }
+  .card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.75rem; margin-bottom: 1.25rem; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 1rem; }
+  .card-text { font-size: 16px; font-family: var(--font-serif); font-style: italic; line-height: 1.8; color: var(--color-text-primary); flex: 1; }
+  .card-annotation { margin-top: 1.25rem; padding-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); font-size: 12px; color: var(--color-text-tertiary); line-height: 1.6; }
+  .card-annotation strong { color: var(--color-text-secondary); font-weight: 500; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .nav-btn { font-size: 13px; color: var(--color-text-secondary); background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.5rem 1rem; cursor: pointer; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:not(:disabled):hover { background: var(--color-background-secondary); }
+  .counter { font-size: 12px; color: var(--color-text-tertiary); }
+  .full-answer { display: none; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.75rem; margin-bottom: 1.25rem; }
+  .full-answer.visible { display: block; }
+  .full-answer p { font-size: 15px; font-family: var(--font-serif); font-style: italic; line-height: 1.85; color: var(--color-text-primary); margin-bottom: 1.25rem; }
+  .full-answer p:last-child { margin-bottom: 0; }
+  .toggle-row { text-align: center; margin-bottom: 1.5rem; }
+  .toggle-btn { font-size: 13px; color: var(--color-text-secondary); background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.5rem 1.25rem; cursor: pointer; }
+  .toggle-btn:hover { background: var(--color-background-secondary); }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .cta-btn { font-size: 13px; color: var(--color-text-secondary); background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.5rem 1rem; cursor: pointer; }
+  .cta-btn:hover { background: var(--color-background-secondary); }
+  .link-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; border: 0.5px solid var(--color-border-tertiary); }
+  .link-box strong { color: var(--color-text-primary); font-weight: 500; display: block; margin-bottom: 0.25rem; }
+</style>
+
+<h2 class="sr-only">Why Anthropic, Dr. Stephanie Phekoo's final written answer for the Lead, Talent Development and Enablement application, presented beat by beat with coaching notes</h2>
+
+<div class="wrap">
+  <div class="eyebrow">Application response · "Why Anthropic?"</div>
+  <div class="headline">Dr. Stephanie Phekoo, Ed.D.</div>
+  <div class="subhead">Lead, Talent Development & Enablement — Anthropic</div>
+
+  <div class="progress-bar" id="progress"></div>
+  <div id="card-wrap"></div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="prev-btn" onclick="move(-1)" disabled>Previous</button>
+    <span class="counter" id="counter"></span>
+    <button class="nav-btn" id="next-btn" onclick="move(1)">Next</button>
+  </div>
+
+  <div class="toggle-row">
+    <button class="toggle-btn" id="toggle-btn" onclick="toggleFull()">Read the full answer</button>
+  </div>
+
+  <div class="full-answer" id="full-answer">
+    <p>Anthropic is the only AI company whose mission maps directly onto the question I ask in every program I build: what does it actually take for a human to use AI well, not just efficiently, but responsibly, confidently, and sustainably?</p>
+    <p>I have witnessed what happens when that question gets skipped. People adopt tools without understanding them, blind trust or blind fear, neither of which is safe. Organizations deploy AI without building the human capability to use it responsibly. And learning programs treat it as a feature demo instead of the mindset shift it actually is. The human side of AI safety is consistently underbuilt, and that gap is exactly where I work.</p>
+    <p>What draws me to Anthropic specifically is that safety isn't a footnote, rather it is a science. That framing resonates with how I design. Every program I build starts with where people actually are, not where we wish they were. I use AI to design, and even upskill myself, to produce something tangible. And I teach people that there has to be a human behind the decisions, that confidence and curiosity are the outcomes, not compliance.</p>
+    <p>But the part that matters most to me is what happens after the training ends. Every program I build has a 'what now?' built into it, tools, frameworks, community, something participants can keep building with on their own. Because if I have done my job, they don't need me anymore. They have a real, working relationship with AI that they own.</p>
+    <p>That is Anthropic's mission applied to learning design and it is the work I am passionate about.</p>
+  </div>
+
+  <div class="cta-row">
+    <button class="cta-btn" onclick="sendPrompt('What follow-up questions might Anthropic ask after my Why Anthropic answer?')">See likely follow-ups ↗</button>
+    <button class="cta-btn" onclick="sendPrompt('Help me practice delivering my Why Anthropic answer out loud. Ask me the question and coach my response.')">Practice out loud ↗</button>
+  </div>
+
+  <div class="link-box">
+    <strong>Want to see this thinking made tangible?</strong>
+    This answer was built with Claude, as part of an interactive application artifact I designed to show how I approach learning design, creativity, and AI as a genuine collaborator. Ask me for the link.
+  </div>
+</div>
+
+<script>
+  const beats = [
+    {
+      label: "Beat 1 of 5: The opening question",
+      text: "Anthropic is the only AI company whose mission maps directly onto the question I ask in every program I build: what does it actually take for a human to use AI well, not just efficiently, but responsibly, confidently, and sustainably?",
+      note: "<strong>Why it works:</strong> You don't open with 'I've always been passionate about AI.' You open with the question that drives your work, and land Anthropic as the only place whose mission answers it."
+    },
+    {
+      label: "Beat 2 of 5: What you've witnessed",
+      text: "I have witnessed what happens when that question gets skipped. People adopt tools without understanding them, blind trust or blind fear, neither of which is safe. Organizations deploy AI without building the human capability to use it responsibly. And learning programs treat it as a feature demo instead of the mindset shift it actually is. The human side of AI safety is consistently underbuilt, and that gap is exactly where I work.",
+      note: "<strong>Why it works:</strong> This is specific and observed, not theoretical. It signals that your interest in AI safety comes from real work with real people, not from reading a mission statement."
+    },
+    {
+      label: "Beat 3 of 5: Where your design philosophy meets their science",
+      text: "What draws me to Anthropic specifically is that safety isn't a footnote, rather it is a science. That framing resonates with how I design. Every program I build starts with where people actually are, not where we wish they were. I use AI to design, and even upskill myself, to produce something tangible. And I teach people that there has to be a human behind the decisions, that confidence and curiosity are the outcomes, not compliance.",
+      note: "<strong>Why it works:</strong> 'Safety as a science' mirrors your measurement-first, iterate-fast approach. You connect their language to your practice without echoing their words back at them."
+    },
+    {
+      label: "Beat 4 of 5: The thing that matters most",
+      text: "But the part that matters most to me is what happens after the training ends. Every program I build has a 'what now?' built into it, tools, frameworks, community, something participants can keep building with on their own. Because if I have done my job, they don't need me anymore. They have a real, working relationship with AI that they own.",
+      note: "<strong>Why it works:</strong> 'If I have done my job, they don't need me anymore' is a line that stays with a reader. It's your design signature and it's specific enough to be unforgettable."
+    },
+    {
+      label: "Beat 5 of 5: The close",
+      text: "That is Anthropic's mission applied to learning design and it is the work I am passionate about.",
+      note: "<strong>Why it works:</strong> Clean, direct, and human. 'The work I am passionate about' lands with more warmth than a strategic close, and after four substantive beats it earns its simplicity."
+    }
+  ];
+
+  let current = 0;
+
+  function render() {
+    const b = beats[current];
+    document.getElementById('card-wrap').innerHTML = `
+      <div class="card">
+        <div>
+          <div class="card-label">${b.label}</div>
+          <div class="card-text">"${b.text}"</div>
+        </div>
+        <div class="card-annotation">${b.note}</div>
+      </div>`;
+    document.getElementById('counter').textContent = `${current + 1} / ${beats.length}`;
+    document.getElementById('prev-btn').disabled = current === 0;
+    document.getElementById('next-btn').disabled = current === beats.length - 1;
+    document.querySelectorAll('.prog-seg').forEach((s, i) => {
+      s.classList.remove('done', 'active');
+      if (i < current) s.classList.add('done');
+      else if (i === current) s.classList.add('active');
+    });
+  }
+
+  function buildProgress() {
+    const bar = document.getElementById('progress');
+    beats.forEach((_, i) => {
+      const s = document.createElement('div');
+      s.className = 'prog-seg';
+      s.onclick = () => { current = i; render(); };
+      bar.appendChild(s);
+    });
+  }
+
+  function move(dir) {
+    current = Math.max(0, Math.min(beats.length - 1, current + dir));
+    render();
+  }
+
+  function toggleFull() {
+    const el = document.getElementById('full-answer');
+    el.classList.toggle('visible');
+    document.getElementById('toggle-btn').textContent = el.classList.contains('visible') ? 'Hide full answer' : 'Read the full answer';
+  }
+
+  buildProgress();
+  render();
+</script>
